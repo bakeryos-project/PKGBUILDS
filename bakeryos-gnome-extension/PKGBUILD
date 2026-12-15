@@ -2,7 +2,7 @@
 
 _extension_name="bakeryos@bakeryos.smtdfc.net"
 pkgname=bakeryos-gnome-extension
-pkgver=1.2.2
+pkgver=1.3.0
 pkgrel=1
 pkgdesc="An extension for BakeryOS"
 arch=('x86_64')
@@ -13,6 +13,7 @@ arch=('any')
 source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/bakeryos-project/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz"
 )
+optdepends=('bakeryos-power-dialog: launched by Alt+F4 on the desktop')
 options=(!debug !strip)
 makedepends=('pnpm' 'nodejs' 'make' 'zip' 'unzip')
 
@@ -27,4 +28,4 @@ package() {
    cp -r "dist/"* "$pkgdir/usr/share/gnome-shell/extensions/$_extension_name"
    install -Dm644 "LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
-sha256sums=('381cd82489ab9bb6bf7907485e084f48c49e500965712af1b5df1e4c5d27d7d2')
+sha256sums=('5d8324709a3eea4b79f06021b390b9d13cbabd89df99205fa80e160f5099f7c0')
