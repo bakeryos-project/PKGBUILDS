@@ -1,0 +1,31 @@
+# Maintainer: smtdfc <me.smtdfc@gmail.com>
+
+pkgname=bakeryos-power-dialog
+pkgver=1.0.0
+pkgrel=1
+pkgdesc="GTK4 power dialog for BakeryOS in the style of the Windows Alt+F4 shutdown window: shut down, restart, suspend, hibernate, log out, or lock the screen via logind and the GNOME session."
+arch=('any')
+url="https://github.com/bakeryos-project/bakeryos-power-dialog"
+license=('GPL-3.0-or-later')
+depends=('gtk4' 'libadwaita' 'python' 'python-gobject')
+makedepends=('meson' 'ninja')
+optdepends=('bakeryos-gnome-extension: provides the Alt+F4 desktop shortcut that opens this dialog')
+source=(
+  "${pkgname}-${pkgver}.tar.gz::https://github.com/bakeryos-project/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz"
+)
+
+sha256sums=('cb4fd036fa0dd37856a2277be651027b03c10e005798d996da43e64998cfcd43')
+options=(!debug !strip)
+
+build() {
+    cd "$srcdir/${pkgname}-${pkgver}"
+
+    arch-meson . build
+    meson compile -C build
+}
+
+package() {
+    cd "$srcdir/${pkgname}-${pkgver}"
+    meson install -C build --no-rebuild --destdir "$pkgdir"
+    install -Dm644 "LICENSE" "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}
