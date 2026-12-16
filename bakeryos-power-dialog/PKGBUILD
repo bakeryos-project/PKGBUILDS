@@ -2,14 +2,13 @@
 
 pkgname=bakeryos-power-dialog
 pkgver=1.0.0
-pkgrel=1
+pkgrel=2
 pkgdesc="GTK4 power dialog for BakeryOS in the style of the Windows Alt+F4 shutdown window: shut down, restart, suspend, hibernate, log out, or lock the screen via logind and the GNOME session."
 arch=('any')
 url="https://github.com/bakeryos-project/bakeryos-power-dialog"
 license=('GPL-3.0-or-later')
 depends=('gtk4' 'libadwaita' 'python' 'python-gobject')
 makedepends=('meson' 'ninja')
-optdepends=('bakeryos-gnome-extension: provides the Alt+F4 desktop shortcut that opens this dialog')
 source=(
   "${pkgname}-${pkgver}.tar.gz::https://github.com/bakeryos-project/${pkgname}/archive/refs/tags/v${pkgver}.tar.gz"
 )
